@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FITZONE — Gym Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Admin Login View -->
+  <div id="login-view" class="login-shell">
+    <div class="login-backdrop">
+      <div class="login-scrim"></div>
+      <div class="login-brand-copy">
+        <span class="wordmark">FITZONE</span>
+        <h1>Club Operations &amp; Member Intelligence</h1>
+        <p>Manage memberships, trainer rosters, billing ledgers, daily floor attendance, and live MySQL analytics from one dark-mode command center.</p>
+      </div>
+    </div>
+    <div class="login-panel">
+      <div class="login-card">
+        <h2>Admin Sign In</h2>
+        <p class="muted">Authenticate with your FITZONE administrator account.</p>
+        <form id="login-form" class="stack-md">
+          <div class="field">
+            <label for="login-username">Username or Email</label>
+            <input id="login-username" type="text" required placeholder="admin" autocomplete="username" />
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" required placeholder="Enter admin password" autocomplete="current-password" />
+          </div>
+          <p id="login-error" class="form-error hidden"></p>
+          <button type="submit" class="btn btn-primary btn-full">Sign In to Dashboard</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authenticated Workspace -->
+  <div id="app-shell" class="workspace hidden">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="wordmark">FITZONE</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Primary Navigation">
+        <button class="nav-item active" data-view="dashboard">Overview</button>
+        <button class="nav-item" data-view="members">Members</button>
+        <button class="nav-item" data-view="trainers">Trainers</button>
+        <button class="nav-item" data-view="plans">Plans &amp; Renewal</button>
+        <button class="nav-item" data-view="payments">Payments</button>
+        <button class="nav-item" data-view="attendance">Attendance</button>
+        <button class="nav-item" data-view="reports">Reports &amp; DBMS</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="admin-meta">
+          <strong id="admin-name">Administrator</strong>
+          <span id="admin-role" class="muted">Super Admin</span>
+        </div>
+        <button id="logout-btn" class="btn btn-ghost btn-sm">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="breadcrumb">
+          <span>FITZONE</span>
+          <span class="sep">/</span>
+          <span id="topbar-section">Overview</span>
+        </div>
+        <button id="topbar-primary-btn" class="btn btn-primary">Add Member</button>
+      </header>
+
+      <main id="main-content" class="viewport"></main>
+    </div>
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal</h3>
+        <button id="modal-close" class="btn btn-ghost btn-sm" aria-label="Close">Close</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

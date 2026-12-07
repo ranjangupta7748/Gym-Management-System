@@ -1,0 +1,108 @@
+/* FITZONE – Smart Gym Management System (gym_management/css/style.css) */
+:root {
+  --fz-bg: #0b0d12;
+  --fz-surface: #141821;
+  --fz-surface-2: #1c222e;
+  --fz-border: #283040;
+  --fz-text: #f8fafc;
+  --fz-muted: #94a3b8;
+  --fz-orange: #f97316;
+  --fz-red: #ef4444;
+  --fz-grad: linear-gradient(135deg, #f97316 0%, #ef4444 100%);
+}
+
+html.light-theme {
+  --fz-bg: #f4f6f9;
+  --fz-surface: #ffffff;
+  --fz-surface-2: #eef2f7;
+  --fz-border: #dbe2ea;
+  --fz-text: #0f172a;
+  --fz-muted: #475569;
+}
+
+body {
+  background-color: var(--fz-bg);
+  color: var(--fz-text);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4, .brand-title {
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+.fz-card {
+  background-color: var(--fz-surface);
+  border: 1px solid var(--fz-border);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+.btn-fz {
+  background: var(--fz-grad);
+  color: #ffffff;
+  border: none;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.6rem 1.25rem;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.btn-fz:hover { opacity: 0.92; transform: translateY(-1px); color: #ffffff; }
+
+.fz-sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background-color: var(--fz-surface);
+  border-right: 1px solid var(--fz-border);
+}
+
+.fz-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: var(--fz-muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.fz-nav-link:hover, .fz-nav-link.active {
+  background: var(--fz-grad);
+  color: #ffffff;
+}
+
+.fz-hero {
+  position: relative;
+  min-height: 82vh;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+}
+.fz-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(11,13,18,0.92) 0%, rgba(11,13,18,0.72) 55%, rgba(11,13,18,0.45) 100%);
+}
+
+.fz-table {
+  color: var(--fz-text);
+}
+.fz-table th {
+  color: var(--fz-muted);
+  border-color: var(--fz-border);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.fz-table td {
+  border-color: var(--fz-border);
+  vertical-align: middle;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #ffffff !important; color: #000000 !important; }
+  .fz-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+}
